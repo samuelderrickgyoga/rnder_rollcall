@@ -11,5 +11,13 @@ jobs:
     steps:
       - name: Ping Render Site
         run: |
-          echo "Pinging site..."
-          curl -s -o /dev/null -w "%{http_code}\n"https://rollcall-system-edic.onrender.com
+          TIMESTAMP=$(date +"%Y-%m-%d %H:%M:%S")
+          echo "[$TIMESTAMP] Sending ping to Render..."
+          
+          STATUS_CODE=$(curl -s -o /dev/null -w "%{http_code}" https://rollcall-system-edic.onrender.com)
+          
+          if [ "$STATUS_CODE" -eq 200 ]; then
+            echo "[$TIMESTAMP] ✅ Site is UP (HTTP $STATUS_CODE)"
+          else
+            echo "[$TIMESTAMP] ❌ Site might be DOWN (HTTP $STATUS_CODE)"
+          fi
