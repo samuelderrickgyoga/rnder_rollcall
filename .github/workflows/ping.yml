@@ -1,0 +1,15 @@
+name: Keep Render Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # every 10 minutes
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Site
+        run: |
+          echo "Pinging site..."
+          curl -s -o /dev/null -w "%{http_code}\n"https://rollcall-system-edic.onrender.com
