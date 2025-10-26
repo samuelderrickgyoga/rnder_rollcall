@@ -2,7 +2,7 @@ import time
 import requests
 
 # Replace with your Render website URL
-url = "https://rollcall-system-edic.onrender.com"
+url = "https://omuzaire-africa.onrender.com/"
 
 while True:
     try:
@@ -12,4 +12,4 @@ while True:
         print(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] Error: {e}")
     
     # Wait 10 minutes before next ping
-    time.sleep(300)
+    time.sleep(150)
